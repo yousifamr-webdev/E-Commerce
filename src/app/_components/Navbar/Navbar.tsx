@@ -19,6 +19,7 @@ import getProducts from "@/api/products.api";
 import GetLoggedUserWishlist from "@/api/getUserWishlist.api";
 import { ProductType } from "@/types/product.type";
 import UserMenu from "../UserMenu/UserMenu";
+import { Logo } from "../Logo/Logo";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -249,16 +250,8 @@ export default function Navbar() {
         <div className="flex h-[72px] items-center justify-between gap-4">
           {/* ---------- LEFT: Logo & Nav Links ---------- */}
           <div className="flex items-center gap-6">
-            <Link href="/" className="flex shrink-0 items-center gap-2.5">
-              <span>  <i className="fa-solid fa-cart-shopping fa-2xl text-primary"></i></span>
-                
-
-              <span className="text-xl font-bold tracking-tight text-foreground">
-                Fresh<span className="text-xl font-bold tracking-tight text-primary">
-                cart
-              </span>
-              </span>
-          
+            <Link href="/" aria-label="Grabit home" className="flex shrink-0 items-center">
+              <Logo className="h-9 w-auto sm:h-10" />
             </Link>
 
             <nav aria-label="Main navigation" className="hidden lg:block">

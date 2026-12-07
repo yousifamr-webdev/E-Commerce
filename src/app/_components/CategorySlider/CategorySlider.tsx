@@ -3,8 +3,8 @@ import React from 'react'
 import CategorySwiper from '../CategorySwiper/CategorySwiper';
 
 export default async function CategorySlider() {
-
-  const { data } = await getAllCategories();
+  const res = await getAllCategories();
+  const data = Array.isArray(res?.data) ? res.data : [];
 
   return (
       <><CategorySwiper data={data} /></>

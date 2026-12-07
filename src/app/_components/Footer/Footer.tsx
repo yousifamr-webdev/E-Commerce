@@ -1,5 +1,6 @@
 import Link from "next/link";
 import React from "react";
+import { Logo } from "../Logo/Logo";
 
 const SHOP_LINKS = [
   { href: "/", label: "Home" },
@@ -39,13 +40,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <span>
-                <i className="fa-solid fa-cart-shopping fa-xl text-primary"></i>
-              </span>
-              <span className="text-xl font-bold tracking-tight text-foreground">
-                Fresh<span className="text-primary">cart</span>
-              </span>
+            <Link href="/" aria-label="Grabit home" className="inline-flex items-center">
+              <Logo className="h-9 w-auto" />
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Everyday essentials, fashion, electronics, and top brands —
@@ -119,10 +115,10 @@ export default function Footer() {
               href="/"
               className="font-semibold text-foreground transition-colors hover:text-primary"
             >
-              Freshcart™
+              Grabit™
             </Link>
             . All Rights Reserved.{" "}
-            <span className="mx-1.5 text-gray-300">|</span>
+            {/* <span className="mx-1.5 text-gray-300">|</span>
             Designed by{" "}
             <a
               href="https://yousifamr.vercel.app"
@@ -131,7 +127,7 @@ export default function Footer() {
               className="font-semibold text-primary underline-offset-4 transition-colors hover:underline"
             >
               Yousif Amr
-            </a>
+            </a> */}
           </p>
 
           <ul className="flex items-center gap-2">

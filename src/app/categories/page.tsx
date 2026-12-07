@@ -5,6 +5,8 @@ import { ArrowRight } from "lucide-react";
 import getAllCategories from "@/api/allCategories.api";
 import { CategoryType } from "@/types/category.type";
 
+export const dynamic = "force-dynamic";
+
 export default async function Categories() {
   const res = await getAllCategories();
   const categories: CategoryType[] = Array.isArray(res?.data) ? res.data : [];
