@@ -29,6 +29,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import SingleProduct from "../SingleProduct/SingleProduct";
+import GrabitLoader from "../GrabitLoader/GrabitLoader";
 
 type SortOption =
   | "featured"
@@ -338,7 +339,7 @@ function AllProductsContent() {
   if (loading) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
-        <div className="loader"></div>
+        <GrabitLoader />
       </div>
     );
   }
@@ -843,7 +844,7 @@ export default function AllProducts() {
     <Suspense
       fallback={
         <div className="flex min-h-[50vh] items-center justify-center">
-          <div className="loader"></div>
+          <GrabitLoader />
         </div>
       }
     >

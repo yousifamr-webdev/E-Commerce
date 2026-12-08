@@ -16,6 +16,7 @@ import {
 import getAllOrders from "@/api/allOrders.api";
 import GetLoggedUserWishlist from "@/api/getUserWishlist.api";
 import { LogoMark } from "@/app/_components/Logo/Logo";
+import GrabitLoader from "@/app/_components/GrabitLoader/GrabitLoader";
 import { useCartContext } from "@/context/CartContext";
 import { OrderType } from "@/types/order.type";
 import AccountDetailsCard from "./_components/AccountDetailsCard";
@@ -116,11 +117,7 @@ export default function Profile() {
   }, [orders]);
 
   if (status === "loading") {
-    return (
-      <div className="flex min-h-[70vh] items-center justify-center">
-        <div className="loader" />
-      </div>
-    );
+    return <GrabitLoader fullPage />;
   }
 
   const userName = session?.user?.name ?? "Shopper";

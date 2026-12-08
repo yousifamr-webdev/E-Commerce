@@ -35,6 +35,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { CartContext } from "@/context/CartContext";
+import GrabitLoader from "@/app/_components/GrabitLoader/GrabitLoader";
 import { CartProductType } from "@/types/cartProduct.type";
 
 type PaymentMethod = "cash" | "online";
@@ -184,11 +185,7 @@ export default function Cart() {
   }
 
   if (isLoading) {
-    return (
-      <div className="flex min-h-[70vh] items-center justify-center">
-        <div className="loader" />
-      </div>
-    );
+    return <GrabitLoader fullPage />;
   }
 
   if (error) {

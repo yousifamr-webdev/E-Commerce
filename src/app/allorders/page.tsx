@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import getAllOrders from "@/api/allOrders.api";
+import GrabitLoader from "@/app/_components/GrabitLoader/GrabitLoader";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { OrderType } from "@/types/order.type";
@@ -108,11 +109,7 @@ export default function AllOrders() {
   }
 
   if (status === "loading" || loading) {
-    return (
-      <div className="flex min-h-[70vh] items-center justify-center">
-        <div className="loader" />
-      </div>
-    );
+    return <GrabitLoader fullPage />;
   }
 
   if (error) {
