@@ -35,12 +35,16 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-16 w-full overflow-hidden border-t border-gray-200/80 bg-gray-50/70">
+    <footer className="relative mt-16 w-full shrink-0 overflow-hidden border-t border-gray-200/80 bg-gray-50/70">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -bottom-10 opacity-[0.05]"
+        className="pointer-events-none absolute inset-y-0 -right-18 flex items-center opacity-[0.05] md:-right-13 lg:-right-16"
       >
-        <LogoMark variant="color" className="size-64 sm:size-72" title="" />
+        <LogoMark
+          variant="color"
+          className="h-[138%] w-auto shrink-0"
+          title=""
+        />
       </div>
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
