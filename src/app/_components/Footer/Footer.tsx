@@ -1,6 +1,6 @@
 import Link from "next/link";
 import React from "react";
-import { Logo } from "../Logo/Logo";
+import { Logo, LogoMark } from "../Logo/Logo";
 
 const SHOP_LINKS = [
   { href: "/", label: "Home" },
@@ -35,8 +35,15 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-16 w-full border-t border-gray-200/80 bg-gray-50/70">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <footer className="relative mt-16 w-full overflow-hidden border-t border-gray-200/80 bg-gray-50/70">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -bottom-10 opacity-[0.05]"
+      >
+        <LogoMark variant="color" className="size-64 sm:size-72" title="" />
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
