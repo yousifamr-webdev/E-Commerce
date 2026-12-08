@@ -20,7 +20,7 @@ export default function PasswordInput({
     <div className="relative">
       <Input
         type={visible ? "text" : "password"}
-        className={`h-10 rounded-xl pr-10 ${className}`.trim()}
+        className={`h-10 rounded-xl pr-10 [&::-ms-clear]:hidden [&::-ms-reveal]:hidden ${className}`.trim()}
         {...props}
       />
       <button

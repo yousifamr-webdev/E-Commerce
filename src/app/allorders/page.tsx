@@ -196,7 +196,7 @@ export default function AllOrders() {
 
       {/* ---------- SEARCH & STATUS FILTER TOOLBAR ---------- */}
       <div className="mb-6 flex flex-col gap-3 rounded-2xl border border-gray-100 bg-gray-50/70 p-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+        <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
           {STATUS_FILTERS.map(({ id, label }) => {
             const active = statusFilter === id;
             return (

@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff, KeyRound, Loader2, ShieldAlert } from "lucide-react";
+import { KeyRound, Loader2, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -16,7 +16,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
+import PasswordInput from "@/app/_components/AuthShell/PasswordInput";
 import {
   Sheet,
   SheetContent,
@@ -68,13 +68,6 @@ export default function ChangePasswordSheet({
 }: ChangePasswordSheetProps) {
   const [open, setOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [visibleFields, setVisibleFields] = useState<
-    Record<PasswordFieldName, boolean>
-  >({
-    currentPassword: false,
-    password: false,
-    rePassword: false,
-  });
 
   const form = useForm<updatePasswordSchemaType>({
     defaultValues: {
@@ -84,10 +77,6 @@ export default function ChangePasswordSheet({
     },
     resolver: zodResolver(updatePasswordSchema),
   });
-
-  function toggleVisibility(field: PasswordFieldName) {
-    setVisibleFields((prev) => ({ ...prev, [field]: !prev[field] }));
-  }
 
   async function handleSubmit(values: updatePasswordSchemaType) {
     setSubmitting(true);
@@ -173,50 +162,28 @@ export default function ChangePasswordSheet({
               onSubmit={form.handleSubmit(handleSubmit)}
               className="space-y-4"
             >
-              {PASSWORD_FIELDS.map(({ name, label, placeholder }) => {
-                const isVisible = visibleFields[name];
-                return (
-                  <FormField
-                    key={name}
-                    control={form.control}
-                    name={name}
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel className="text-xs font-semibold text-foreground">
-                          {label}
-                        </FormLabel>
-                        <FormControl>
-                          <div className="relative">
-                            <Input
-                              placeholder={placeholder}
-                              type={isVisible ? "text" : "password"}
-                              className="h-10 rounded-xl pr-10"
-                              {...field}
-                            />
-                            <button
-                              type="button"
-                              onClick={() => toggleVisibility(name)}
-                              aria-label={
-                                isVisible
-                                  ? `Hide ${label.toLowerCase()}`
-                                  : `Show ${label.toLowerCase()}`
-                              }
-                              className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground"
-                            >
-                              {isVisible ? (
-                                <EyeOff className="size-4" />
-                              ) : (
-                                <Eye className="size-4" />
-                              )}
-                            </button>
-                          </div>
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                );
-              })}
+              {PASSWORD_FIELDS.map(({ name, label, placeholder }) => (
+                <FormField
+                  key={name}
+                  control={form.control}
+                  name={name}
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-xs font-semibold text-foreground">
+                        {label}
+                      </FormLabel>
+                      <FormControl>
+                        <PasswordInput
+                          placeholder={placeholder}
+                          toggleLabel={label.toLowerCase()}
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              ))}
 
               <Button
                 type="submit"

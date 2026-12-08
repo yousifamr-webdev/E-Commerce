@@ -91,7 +91,7 @@ export default function BrandsGrid({ brands }: { brands: CategoryType[] }) {
       </div>
 
       {/* ---------- A–Z LETTER FILTER BAR ---------- */}
-      <div className="mb-6 flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-gray-100 bg-gray-50/70 p-2.5">
+      <div className="no-scrollbar mb-6 flex items-center gap-1.5 overflow-x-auto rounded-2xl border border-gray-100 bg-gray-50/70 p-2.5">
         <button
           type="button"
           onClick={() => setActiveLetter("ALL")}

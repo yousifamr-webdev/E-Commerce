@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowUpDown,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   RotateCcw,
@@ -367,7 +368,7 @@ function AllProductsContent() {
       {/* ---------- HORIZONTAL TOOLBAR ---------- */}
       <div className="mb-5 flex flex-col gap-3 rounded-2xl border border-gray-100 bg-gray-50/70 p-3 lg:flex-row lg:items-center lg:justify-between">
         {/* Quick Category Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 lg:pb-0">
+        <div className="no-scrollbar flex items-center gap-2 overflow-x-auto">
           <button
             type="button"
             onClick={() => handleSelectCategory("all")}
@@ -407,7 +408,7 @@ function AllProductsContent() {
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
               aria-label="Sort products"
-              className="h-9 w-full cursor-pointer appearance-none rounded-full border border-gray-200 bg-white pl-8 pr-8 text-xs font-semibold text-foreground transition-colors hover:border-primary/40 focus:border-primary focus:outline-none sm:w-auto"
+              className="h-9 w-full cursor-pointer appearance-none rounded-full border border-gray-200 bg-white py-0 pl-8 pr-8 text-xs leading-9 font-semibold text-foreground transition-colors hover:border-primary/40 focus:border-primary focus:outline-none sm:w-auto"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -415,6 +416,7 @@ function AllProductsContent() {
               <option value="rating-desc">Top Rated</option>
               <option value="bestselling">Best Selling</option>
             </select>
+            <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
           </div>
 
           <Sheet open={filterOpen} onOpenChange={setFilterOpen}>

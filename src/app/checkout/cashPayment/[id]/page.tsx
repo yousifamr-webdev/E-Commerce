@@ -128,7 +128,7 @@ export default function CashPayment() {
                 {submitLoading ? (
                   <i className="fa-solid fa-spinner fa-spin"></i>
                 ) : (
-                  <span>Pay Now</span>
+                  <span>Place Order</span>
                 )}
               </Button>
              
