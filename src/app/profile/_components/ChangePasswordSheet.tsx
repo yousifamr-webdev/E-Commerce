@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff, KeyRound, Loader2, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import {
   Form,
   FormControl,
@@ -57,11 +58,13 @@ const PASSWORD_FIELDS: {
 
 interface ChangePasswordSheetProps {
   onPasswordChanged: () => void;
+  className?: string;
 }
 
 /** Slide-over Sheet drawer for updating the user's account password. */
 export default function ChangePasswordSheet({
   onPasswordChanged,
+  className,
 }: ChangePasswordSheetProps) {
   const [open, setOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -129,14 +132,20 @@ export default function ChangePasswordSheet({
       <SheetTrigger asChild>
         <Button
           type="button"
-          className="h-10 w-full cursor-pointer rounded-full text-xs font-semibold"
+          className={cn(
+            "inline-flex h-10 cursor-pointer items-center gap-2 rounded-full bg-white/15 px-5 text-xs font-medium text-white/90 capitalize shadow-xs backdrop-blur-xs transition-all hover:bg-white/15 hover:brightness-95 active:scale-[0.98] sm:text-sm",
+            className
+          )}
         >
           <KeyRound className="size-3.5" />
           <span>Change password</span>
         </Button>
       </SheetTrigger>
 
-      <SheetContent side="right" className="flex w-full flex-col gap-0 p-0 sm:max-w-md">
+      <SheetContent
+        side="right"
+        className="flex w-full flex-col gap-0 p-0 sm:max-w-md"
+      >
         <SheetHeader className="border-b border-gray-100 px-6 py-5">
           <SheetTitle className="flex items-center gap-2 text-lg font-bold text-foreground">
             <span className="flex size-8 items-center justify-center rounded-lg bg-secondary text-primary">

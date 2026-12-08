@@ -39,7 +39,7 @@ export default function RootLayout({
         <MySessionProvider>
           <CartContextProvider>
             <Navbar />
-            <main className="flex-grow ">{children}</main>
+            <main className="flex-grow">{children}</main>
 
             <Toaster />
             <Footer />

@@ -174,16 +174,12 @@ export default function Profile() {
 
         <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-          
-
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center rounded-full bg-[#F8D54B] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#09291A] uppercase">
                   Grabit Member
                 </span>
-                <span className="inline-flex items-center rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-medium text-white/90 capitalize backdrop-blur-xs">
-                  {userRole}
-                </span>
+            
               </div>
 
               <h1 className="mt-2 truncate text-2xl font-bold tracking-tight sm:text-3xl">
@@ -206,7 +202,7 @@ export default function Profile() {
               <span>Edit Profile</span>
             </button>
 
-        
+            <ChangePasswordSheet onPasswordChanged={logout} />
           </div>
         </div>
       </section>
@@ -248,11 +244,17 @@ export default function Profile() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Main Column */}
         <div className="space-y-6 lg:col-span-8">
-          <AccountDetailsCard
+        
+
+          <RecentOrdersCard orders={orders} loading={activityLoading} />
+        </div>
+
+        {/* Side Column */}
+        <aside className="space-y-6 lg:col-span-4">
+       <AccountDetailsCard
             name={userName}
             email={userEmail}
             phone={latestPhone}
-            role={userRole}
             isEditing={isEditingInfo}
             onEditingChange={setIsEditingInfo}
             onProfileUpdated={async (freshUser) => {
@@ -260,91 +262,7 @@ export default function Profile() {
             }}
           />
 
-          <RecentOrdersCard orders={orders} loading={activityLoading} />
-        </div>
-
-        {/* Side Column */}
-        <aside className="space-y-6 lg:col-span-4">
-          {/* Security & Password Card */}
-          <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-2xs sm:p-6">
-            <div className="flex items-start gap-3.5">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
-                <ShieldCheck className="size-5" />
-              </div>
-              <div>
-                <h2 className="text-base font-bold tracking-tight text-foreground">
-                  Security &amp; Password
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                  Keep your account protected by updating your password
-                  periodically.
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-5 rounded-xl border border-gray-100 bg-gray-50/70 p-3.5 text-xs text-muted-foreground">
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-foreground">Password</span>
-                <span className="font-mono tracking-widest text-muted-foreground">
-                  ••••••••••
-                </span>
-              </div>
-              <p className="mt-1 text-[11px]">
-                Changing your password signs you out of active sessions.
-              </p>
-            </div>
-
-            <div className="mt-4">
-              <ChangePasswordSheet onPasswordChanged={logout} />
-            </div>
-          </section>
-
-          {/* Quick Shortcuts Card */}
-          <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-2xs sm:p-6">
-            <h2 className="text-base font-bold tracking-tight text-foreground">
-              Quick Shortcuts
-            </h2>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              Jump directly to your Grabit pages.
-            </p>
-
-            <ul className="mt-4 space-y-2">
-              {QUICK_SHORTCUTS.map(
-                ({ href, label, description, icon: Icon }) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className="group flex items-center justify-between rounded-xl border border-gray-100 bg-gray-50/60 px-3.5 py-3 transition-all hover:border-primary/30 hover:bg-secondary/50"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-white text-muted-foreground shadow-2xs transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                          <Icon className="size-4" />
-                        </div>
-                        <div>
-                          <p className="text-xs font-bold text-foreground group-hover:text-primary">
-                            {label}
-                          </p>
-                          <p className="text-[11px] text-muted-foreground">
-                            {description}
-                          </p>
-                        </div>
-                      </div>
-                      <ArrowRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-primary" />
-                    </Link>
-                  </li>
-                )
-              )}
-            </ul>
-
-            <button
-              type="button"
-              onClick={logout}
-              className="mt-4 flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-gray-200 bg-white text-xs font-semibold text-gray-700 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600"
-            >
-              <LogOut className="size-3.5" />
-              <span>Sign out of Grabit</span>
-            </button>
-          </section>
+        
         </aside>
       </div>
     </div>

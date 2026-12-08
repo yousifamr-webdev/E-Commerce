@@ -36,14 +36,14 @@ interface AccountDetailsCardProps {
   name: string;
   email: string;
   phone: string;
-  role: string;
+
   isEditing: boolean;
   onEditingChange: (editing: boolean) => void;
   onProfileUpdated: (user: {
     id?: string;
     name: string;
     email: string;
-    role?: string;
+  
   }) => Promise<void>;
 }
 
@@ -52,7 +52,6 @@ export default function AccountDetailsCard({
   name,
   email,
   phone,
-  role,
   isEditing,
   onEditingChange,
   onProfileUpdated,
@@ -108,11 +107,9 @@ export default function AccountDetailsCard({
       icon: Phone,
       muted: !phone,
     },
-    {
-      label: "Account Role",
-      value: role ? role.charAt(0).toUpperCase() + role.slice(1) : "User",
-      icon: ShieldCheck,
-    },
+    
+
+
   ];
 
   return (
@@ -120,7 +117,7 @@ export default function AccountDetailsCard({
       id="account-details"
       className="scroll-mt-24 rounded-2xl border border-gray-100 bg-white p-5 shadow-2xs sm:p-6"
     >
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 ">
         <div>
           <h2 className="text-lg font-bold tracking-tight text-foreground">
             Account Details
@@ -129,36 +126,10 @@ export default function AccountDetailsCard({
             Manage your name, contact email, and mobile number.
           </p>
         </div>
-
-        {!isEditing ? (
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => onEditingChange(true)}
-            className="h-9 cursor-pointer rounded-full border-gray-200 px-4 text-xs font-semibold hover:border-primary/40 hover:bg-secondary/60 hover:text-primary"
-          >
-            <Pencil className="size-3.5" />
-            <span>Edit info</span>
-          </Button>
-        ) : (
-          <Button
-            type="button"
-            variant="ghost"
-            disabled={submitting}
-            onClick={() => {
-              form.reset({ name, email, phone });
-              onEditingChange(false);
-            }}
-            className="h-9 cursor-pointer rounded-full px-3 text-xs font-semibold text-muted-foreground hover:text-foreground"
-          >
-            <X className="size-3.5" />
-            <span>Cancel</span>
-          </Button>
-        )}
       </div>
 
       {!isEditing ? (
-        <dl className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <dl className="grid grid-cols-1 gap-3.5">
           {infoItems.map(({ label, value, icon: Icon, muted }) => (
             <div
               key={label}
