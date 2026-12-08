@@ -29,7 +29,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import SingleProduct from "../SingleProduct/SingleProduct";
-import GrabitLoader from "../GrabitLoader/GrabitLoader";
+import { ProductGridSkeleton } from "../Skeletons/PageSkeletons";
 
 type SortOption =
   | "featured"
@@ -337,11 +337,7 @@ function AllProductsContent() {
     (selectedCategory === urlCategory ? urlCategoryName : "");
 
   if (loading) {
-    return (
-      <div className="flex min-h-[50vh] items-center justify-center">
-        <GrabitLoader />
-      </div>
-    );
+    return <ProductGridSkeleton />;
   }
 
   return (
@@ -841,13 +837,7 @@ function AllProductsContent() {
 
 export default function AllProducts() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-[50vh] items-center justify-center">
-          <GrabitLoader />
-        </div>
-      }
-    >
+    <Suspense fallback={<ProductGridSkeleton />}>
       <AllProductsContent />
     </Suspense>
   );

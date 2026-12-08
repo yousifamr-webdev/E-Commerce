@@ -1,6 +1,6 @@
 import React from "react";
-import GrabitLoader from "./_components/GrabitLoader/GrabitLoader";
+import { StorefrontSkeleton } from "./_components/Skeletons/PageSkeletons";
 
 export default function Loading() {
-  return <GrabitLoader fullPage />;
+  return <StorefrontSkeleton />;
 }

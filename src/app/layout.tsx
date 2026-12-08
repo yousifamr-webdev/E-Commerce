@@ -6,6 +6,7 @@ import "../../node_modules/@fortawesome/fontawesome-free/css/all.min.css";
 import { Toaster } from "@/components/ui/sonner";
 import MySessionProvider from "./MySessionProvider/MySessionProvider";
 import CartContextProvider from "@/context/CartContext";
+import { LoadingProvider } from "@/context/LoadingContext";
 import Footer from "./_components/Footer/Footer";
 
 const geistSans = Geist({
@@ -38,11 +39,13 @@ export default function RootLayout({
       >
         <MySessionProvider>
           <CartContextProvider>
-            <Navbar />
-            <main className="flex-grow">{children}</main>
+            <LoadingProvider>
+              <Navbar />
+              <main className="flex-grow">{children}</main>
 
-            <Toaster />
-            <Footer />
+              <Toaster />
+              <Footer />
+            </LoadingProvider>
           </CartContextProvider>
         </MySessionProvider>
       </body>

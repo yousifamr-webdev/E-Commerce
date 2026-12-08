@@ -16,7 +16,7 @@ import {
 import getAllOrders from "@/api/allOrders.api";
 import GetLoggedUserWishlist from "@/api/getUserWishlist.api";
 import { LogoMark } from "@/app/_components/Logo/Logo";
-import GrabitLoader from "@/app/_components/GrabitLoader/GrabitLoader";
+import { ProfileSkeleton } from "@/app/_components/Skeletons/PageSkeletons";
 import { useCartContext } from "@/context/CartContext";
 import { OrderType } from "@/types/order.type";
 import AccountDetailsCard from "./_components/AccountDetailsCard";
@@ -117,7 +117,7 @@ export default function Profile() {
   }, [orders]);
 
   if (status === "loading") {
-    return <GrabitLoader fullPage />;
+    return <ProfileSkeleton />;
   }
 
   const userName = session?.user?.name ?? "Shopper";

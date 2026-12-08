@@ -15,6 +15,7 @@ import {
   X,
 } from "lucide-react";
 import { CartContext } from "@/context/CartContext";
+import { useLoadingContext } from "@/context/LoadingContext";
 import getProducts from "@/api/products.api";
 import GetLoggedUserWishlist from "@/api/getUserWishlist.api";
 import { ProductType } from "@/types/product.type";
@@ -32,6 +33,8 @@ export default function Navbar() {
   const context = useContext(CartContext);
   if (!context) throw new Error("CartContext is undefined");
   const { numberOfCartItem } = context;
+  const loadingCtx = useLoadingContext();
+  const isPageLoading = Boolean(loadingCtx?.isLoading);
 
   const { data: session, status } = useSession();
   const pathname = usePathname();
@@ -250,7 +253,14 @@ export default function Navbar() {
         <div className="flex h-[72px] items-center justify-between gap-4">
           {/* ---------- LEFT: Logo & Nav Links ---------- */}
           <div className="flex items-center gap-6">
-            <Link href="/" aria-label="Grabit home" className="flex shrink-0 items-center">
+            <Link
+              href="/"
+              aria-label="Grabit home"
+              aria-busy={isPageLoading}
+              className={`relative flex shrink-0 items-center overflow-hidden rounded-lg ${
+                isPageLoading ? "logo-shimmer" : ""
+              }`}
+            >
               <Logo className="h-9 w-auto sm:h-10" />
             </Link>
 

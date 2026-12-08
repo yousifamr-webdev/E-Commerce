@@ -20,7 +20,7 @@ import getCategoryDetails from "@/api/categoryDetails.api";
 import GetLoggedUserWishlist from "@/api/getUserWishlist.api";
 import GetProductByCategory from "@/api/productByCategory.api";
 import GetSubcategoriesOnCategory from "@/api/subCategoryOnCategory.api";
-import GrabitLoader from "@/app/_components/GrabitLoader/GrabitLoader";
+import { CategoryDetailSkeleton } from "@/app/_components/Skeletons/PageSkeletons";
 import { LogoMark } from "@/app/_components/Logo/Logo";
 import SingleProduct from "@/app/_components/SingleProduct/SingleProduct";
 import { Button } from "@/components/ui/button";
@@ -147,7 +147,7 @@ export default function SelectedCategory({
   }, [categoryProducts, selectedSubcategoryId, searchQuery, sortBy]);
 
   if (isLoading) {
-    return <GrabitLoader fullPage />;
+    return <CategoryDetailSkeleton />;
   }
 
   if (error) {

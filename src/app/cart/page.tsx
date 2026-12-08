@@ -35,7 +35,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { CartContext } from "@/context/CartContext";
-import GrabitLoader from "@/app/_components/GrabitLoader/GrabitLoader";
+import { CartSkeleton } from "@/app/_components/Skeletons/PageSkeletons";
 import { CartProductType } from "@/types/cartProduct.type";
 
 type PaymentMethod = "cash" | "online";
@@ -185,7 +185,7 @@ export default function Cart() {
   }
 
   if (isLoading) {
-    return <GrabitLoader fullPage />;
+    return <CartSkeleton />;
   }
 
   if (error) {

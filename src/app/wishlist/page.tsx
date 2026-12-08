@@ -21,7 +21,7 @@ import RemoveProductFromWishlist from "@/api/removeFromWishlist.api";
 import { Button } from "@/components/ui/button";
 import { WishlistProductType } from "@/types/wishlistProduct.type";
 import AddBtn from "../_components/AddBtn/AddBtn";
-import GrabitLoader from "../_components/GrabitLoader/GrabitLoader";
+import { WishlistSkeleton } from "../_components/Skeletons/PageSkeletons";
 
 /** Saved wishlist page with search, in-stock filter, and responsive product grid. */
 export default function Wishlist() {
@@ -87,7 +87,7 @@ export default function Wishlist() {
   }, [products, searchQuery, inStockOnly]);
 
   if (loading) {
-    return <GrabitLoader fullPage />;
+    return <WishlistSkeleton />;
   }
 
   if (error) {

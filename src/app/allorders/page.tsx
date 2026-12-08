@@ -21,7 +21,7 @@ import {
   X,
 } from "lucide-react";
 import getAllOrders from "@/api/allOrders.api";
-import GrabitLoader from "@/app/_components/GrabitLoader/GrabitLoader";
+import { OrdersSkeleton } from "@/app/_components/Skeletons/PageSkeletons";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { OrderType } from "@/types/order.type";
@@ -109,7 +109,7 @@ export default function AllOrders() {
   }
 
   if (status === "loading" || loading) {
-    return <GrabitLoader fullPage />;
+    return <OrdersSkeleton />;
   }
 
   if (error) {
